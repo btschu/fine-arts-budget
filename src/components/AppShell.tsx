@@ -4,6 +4,7 @@ import { useState } from "react";
 import Link from "next/link";
 import Sidebar from "@/components/Sidebar";
 import IdleTimeoutWarning from "@/components/IdleTimeoutWarning";
+import PrintLightMode from "@/components/PrintLightMode";
 
 export default function AppShell({
   userName,
@@ -93,6 +94,7 @@ export default function AppShell({
       <main className="min-w-0 flex-1">{children}</main>
 
       <IdleTimeoutWarning />
+      <PrintLightMode />
     </div>
   );
 }
