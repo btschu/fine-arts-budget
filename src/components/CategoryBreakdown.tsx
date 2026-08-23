@@ -11,6 +11,32 @@ export type CategoryBreakdownItem = {
   spent: number;
 };
 
+function ProgressBar({
+  spent,
+  allocated,
+}: {
+  spent: number;
+  allocated: number;
+}) {
+  const ratio = allocated > 0 ? spent / allocated : 0;
+  const percent = Math.min(100, Math.max(0, ratio * 100));
+  const barColor =
+    ratio > 1
+      ? "bg-red-600 dark:bg-red-500"
+      : ratio >= 0.9
+        ? "bg-amber-500"
+        : "bg-emerald-500";
+
+  return (
+    <div className="mt-2 h-1.5 w-full overflow-hidden rounded-full bg-slate-200 dark:bg-neutral-800">
+      <div
+        className={`h-full rounded-full ${barColor}`}
+        style={{ width: `${percent}%` }}
+      />
+    </div>
+  );
+}
+
 export default function CategoryBreakdown({
   schoolYearId,
   categories,
@@ -61,7 +87,8 @@ export default function CategoryBreakdown({
                 >
                   {formatCurrency(remaining)}
                 </p>
-                <p className="text-xs text-slate-500 dark:text-neutral-400">
+                <ProgressBar spent={c.spent} allocated={c.allocatedAmount} />
+                <p className="mt-1 text-xs text-slate-500 dark:text-neutral-400">
                   {formatCurrency(c.spent)} of {formatCurrency(c.allocatedAmount)} spent
                 </p>
               </div>
